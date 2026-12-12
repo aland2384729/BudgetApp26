@@ -49,7 +49,7 @@ public class NationwideTransactionDataFieldSetMapper implements FieldSetMapper<T
 
     private double parseCurrency(String currencyString) {
         try {
-            NumberFormat formatter = NumberFormat.getCurrencyInstance();
+            NumberFormat formatter = NumberFormat.getCurrencyInstance(Locale.UK);
             return formatter.parse(currencyString).doubleValue();
         } catch (ParseException e) {
             String msg = "ParseException occurred unexpected when parsing currency: " + currencyString;
