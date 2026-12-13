@@ -17,12 +17,14 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.FileSystemResource;
 
+import java.io.File;
+
 @Configuration
 public class Amex2026TransactionParser {
 
     private static final Logger log = LoggerFactory.getLogger(Amex2026TransactionParser.class);
 
-    private static final String AMEX_2026_TXN_FILE_PATH = BudgetAppConstants.STATEMENTS_DIR + "/"
+    private static final String AMEX_2026_TXN_FILE_PATH = BudgetAppConstants.STATEMENTS_DIR + File.separator
             + BudgetAppConstants.AMEX_2026_STATEMENT_FILE_NAME;
 
     @Autowired

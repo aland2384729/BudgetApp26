@@ -22,12 +22,13 @@ import com.example.budgetapp26.entities.Transaction;
 import com.example.budgetapp26.util.BudgetAppConstants;
 
 import javax.sql.DataSource;
+import java.io.File;
 
 @Configuration
 public class AmazonTransactionParser {
 
     private static final String AMAZON_TXN_FILE_PATH = BudgetAppConstants.STATEMENTS_DIR +
-            "/" + BudgetAppConstants.AMAZON_STATEMENT_FILE_NAME;
+            File.separator + BudgetAppConstants.AMAZON_STATEMENT_FILE_NAME;
 
     @Autowired
     private EntityManagerFactory entityManagerFactory;

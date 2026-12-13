@@ -16,12 +16,14 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.FileSystemResource;
 
+import java.io.File;
+
 @Configuration
 public class RevolutTransactionParser {
 
     private static final Logger log = LoggerFactory.getLogger(RevolutTransactionParser.class);
 
-    private static final String REVOLUT_TXN_FILE_PATH = BudgetAppConstants.STATEMENTS_DIR + "/"
+    private static final String REVOLUT_TXN_FILE_PATH = BudgetAppConstants.STATEMENTS_DIR + File.separator
             + BudgetAppConstants.REVOLUT_STATEMENT_FILE_NAME;
 
     @Autowired

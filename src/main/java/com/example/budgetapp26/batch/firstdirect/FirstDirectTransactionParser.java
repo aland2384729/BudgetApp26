@@ -16,11 +16,13 @@ import com.example.budgetapp26.batch.util.TransactionParserUtils;
 import com.example.budgetapp26.entities.Transaction;
 import com.example.budgetapp26.util.BudgetAppConstants;
 
+import java.io.File;
+
 @Configuration
 public class FirstDirectTransactionParser {
 
     private static final String FIRST_DIRECT_TXN_FILE_PATH = BudgetAppConstants.STATEMENTS_DIR
-            + "/" + BudgetAppConstants.FIRST_DIRECT_STATEMENT_FILE_NAME;
+            + File.separator + BudgetAppConstants.FIRST_DIRECT_STATEMENT_FILE_NAME;
 
     @Autowired
     private EntityManagerFactory entityManagerFactory;

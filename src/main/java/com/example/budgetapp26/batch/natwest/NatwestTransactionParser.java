@@ -16,10 +16,12 @@ import com.example.budgetapp26.batch.util.TransactionParserUtils;
 import com.example.budgetapp26.entities.Transaction;
 import com.example.budgetapp26.util.BudgetAppConstants;
 
+import java.io.File;
+
 @Configuration
 public class NatwestTransactionParser {
 
-    private static final String NATWEST_TXN_FILE_PATH = BudgetAppConstants.STATEMENTS_DIR + "/" +
+    private static final String NATWEST_TXN_FILE_PATH = BudgetAppConstants.STATEMENTS_DIR + File.separator +
             BudgetAppConstants.NATWEST_STATEMENT_FILE_NAME;
 
     @Autowired

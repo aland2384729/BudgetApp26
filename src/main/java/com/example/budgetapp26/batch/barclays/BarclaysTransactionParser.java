@@ -18,10 +18,12 @@ import com.example.budgetapp26.batch.util.TransactionParserUtils;
 import com.example.budgetapp26.entities.Transaction;
 import com.example.budgetapp26.util.BudgetAppConstants;
 
+import java.io.File;
+
 @Configuration
 public class BarclaysTransactionParser {
 
-    private static final String BARCLAYS_TXN_FILE_PATH = BudgetAppConstants.STATEMENTS_DIR + "/" +
+    private static final String BARCLAYS_TXN_FILE_PATH = BudgetAppConstants.STATEMENTS_DIR + File.separator +
             BudgetAppConstants.BARCLAYS_STATEMENT_FILE_NAME;
 
     @Autowired

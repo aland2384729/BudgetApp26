@@ -1,5 +1,6 @@
 package com.example.budgetapp26.batch;
 
+import java.io.File;
 import java.io.IOException;
 import java.io.Writer;
 
@@ -54,7 +55,7 @@ public class TransactionEntityToCsvPrinter {
 
         return new FlatFileItemWriterBuilder<Transaction>()
                 .name("txnEntityToCsvWriter")
-                .resource(new FileSystemResource(BudgetAppConstants.REPORTS_DIR + "/" +
+                .resource(new FileSystemResource(BudgetAppConstants.REPORTS_DIR + File.separator +
                         BudgetAppConstants.ALL_TRANSACTIONS_REPORT_NAME))
                 .headerCallback(new TransactionPrinterHeaderCallback())
                 .delimited()

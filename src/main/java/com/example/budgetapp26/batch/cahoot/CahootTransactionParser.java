@@ -18,13 +18,15 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.io.FileSystemResource;
 
+import java.io.File;
+
 @Configuration
 public class CahootTransactionParser {
 
     private static final Logger log = LoggerFactory.getLogger(CahootTransactionParser.class);
 
     private static final String CAHOOT_TXN_FILE_PATH = BudgetAppConstants.STATEMENTS_DIR
-            + "/" + BudgetAppConstants.CAHOOT_STATEMENT_FILE_NAME;
+            + File.separator + BudgetAppConstants.CAHOOT_STATEMENT_FILE_NAME;
 
     @Autowired
     private EntityManagerFactory entityManagerFactory;
