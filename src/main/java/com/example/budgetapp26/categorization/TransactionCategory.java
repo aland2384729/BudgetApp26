@@ -14,7 +14,8 @@ public enum TransactionCategory {
     EDUCATION("Education"),
     BIG_ONE_OFFS("Big one offs"),
     MISCELLANEOUS("Miscellaneous"),
-    CHARITY("Charity");
+    CHARITY("Charity"),
+    PAYMENT("Payment");
 
     private String displayName;
     private TransactionCategory(String displayName) {

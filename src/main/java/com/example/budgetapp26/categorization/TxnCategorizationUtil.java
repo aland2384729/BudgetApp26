@@ -103,6 +103,7 @@ public class TxnCategorizationUtil {
         txnCategoryIndex.put("M O T", TransactionCategory.COMMUTING);
         txnCategoryIndex.put("ABELLIO", TransactionCategory.COMMUTING);
         txnCategoryIndex.put("SCOTRAIL", TransactionCategory.COMMUTING);
+        txnCategoryIndex.put("KNOX BROTHERS", TransactionCategory.COMMUTING);
         txnCategoryIndex.put("NCP", TransactionCategory.COMMUTING);
 
         txnCategoryIndex.put("AMAZON", TransactionCategory.FUN);
@@ -446,8 +447,13 @@ public class TxnCategorizationUtil {
 
         txnCategoryIndex.put("EVERYDAY HERO", TransactionCategory.CHARITY);
         txnCategoryIndex.put("JUSTGIVING", TransactionCategory.CHARITY);
+        txnCategoryIndex.put("JUVENILE DIABETES", TransactionCategory.CHARITY);
+        txnCategoryIndex.put("WORLD VISION", TransactionCategory.CHARITY);
         txnCategoryIndex.put("OXFAM", TransactionCategory.CHARITY);
+        txnCategoryIndex.put("WATER AID", TransactionCategory.CHARITY);
         txnCategoryIndex.put("AGE UK", TransactionCategory.CHARITY);
+
+        txnCategoryIndex.put("FASTER PAYMENTS", TransactionCategory.PAYMENT);
     }
 
     public static TxnCategorizationUtil getInstance() {

@@ -2,7 +2,10 @@ package com.example.budgetapp26.batch;
 
 import com.example.budgetapp26.batch.amex2026.Amex2026TransactionParser;
 import com.example.budgetapp26.batch.barclays.BarclaysTransactionParser;
+import com.example.budgetapp26.batch.cahoot.CahootTransactionParser;
+import com.example.budgetapp26.batch.coop.CoopTransactionParser;
 import com.example.budgetapp26.batch.hsbc.HsbcTransactionParser;
+import com.example.budgetapp26.batch.revolut.RevolutTransactionParser;
 import com.example.budgetapp26.batch.tsb.TsbTransactionParser;
 import com.example.budgetapp26.datasource.DataSourceConfiguration;
 import org.slf4j.Logger;
@@ -30,7 +33,6 @@ import com.example.budgetapp26.batch.tesco.TescoTransactionParser;
 import com.example.budgetapp26.entities.Transaction;
 import org.springframework.context.annotation.Import;
 import org.springframework.orm.jpa.JpaTransactionManager;
-
 
 @Configuration
 @EnableBatchProcessing
@@ -68,6 +70,15 @@ public class TransactionProcessorJob {
     private TescoTransactionParser tescoTransactionParser;
 
     @Autowired
+    private RevolutTransactionParser revolutTransactionParser;
+
+    @Autowired
+    private CahootTransactionParser cahootTransactionParser;
+
+    @Autowired
+    private CoopTransactionParser coopTransactionParser;
+
+    @Autowired
     private TransactionEntityToCsvPrinter txnEntityToCsvPrinter;
 
     @Autowired
@@ -87,6 +98,9 @@ public class TransactionProcessorJob {
                             @Qualifier("barclaysTxnImportStep") Step barclaysTxnImportStep,
                             @Qualifier("hsbcTxnImportStep") Step hsbcTxnImportStep,
                             @Qualifier("tsbTxnImportStep") Step tsbTxnImportStep,
+                            @Qualifier("revolutTxnImportStep") Step revolutTxnImportStep,
+                            @Qualifier("cahootTxnImportStep") Step cahootTxnImportStep,
+                            @Qualifier("coopTxnImportStep") Step coopTransactionParser,
                             @Qualifier("printTxnsStep") Step printTxnsStep,
                             @Qualifier("createIncomeExpensesChart") Step createIncomeExpensesChart,
                             @Qualifier("createExpensesPieChart") Step createExpensesPieChart) {
@@ -101,6 +115,9 @@ public class TransactionProcessorJob {
                 .next(barclaysTxnImportStep)
                 .next(hsbcTxnImportStep)
                 .next(tsbTxnImportStep)
+                .next(revolutTxnImportStep)
+                .next(cahootTxnImportStep)
+                .next(coopTransactionParser)
                 .next(printTxnsStep)
                 .next(createIncomeExpensesChart)
                 .next(createExpensesPieChart)
@@ -163,6 +180,17 @@ public class TransactionProcessorJob {
     }
 
     @Bean
+    public Step revolutTxnImportStep(JobRepository jobRepository, JpaTransactionManager transactionManager) {
+        return new StepBuilder("revolutTxnImportStep", jobRepository)
+                .<TransactionData,Transaction> chunk(100)
+                .transactionManager(transactionManager)
+                .reader(revolutTransactionParser.revolutTxnReader())
+                .processor(revolutTransactionParser.revolutTxnProcessor())
+                .writer(revolutTransactionParser.revolutTxnWriter())
+                .build();
+    }
+
+    @Bean
     public Step barclaysTxnImportStep(JobRepository jobRepository, JpaTransactionManager transactionManager) {
         return new StepBuilder("barclaysTxnImportStep", jobRepository)
                 .<TransactionData,Transaction> chunk(100)
@@ -204,6 +232,28 @@ public class TransactionProcessorJob {
                 .reader(tescoTransactionParser.tescoTxnReader())
                 .processor(tescoTransactionParser.tescoTxnProcessor())
                 .writer(tescoTransactionParser.tescoTxnWriter())
+                .build();
+    }
+
+    @Bean
+    public Step cahootTxnImportStep(JobRepository jobRepository, JpaTransactionManager transactionManager) {
+        return new StepBuilder("cahootTxnImportStep", jobRepository)
+                .<TransactionData,Transaction> chunk(100)
+                .transactionManager(transactionManager)
+                .reader(cahootTransactionParser.cahootTxnReader())
+                .processor(cahootTransactionParser.cahootTxnProcessor())
+                .writer(cahootTransactionParser.cahootTxnWriter())
+                .build();
+    }
+
+    @Bean
+    public Step coopTxnImportStep(JobRepository jobRepository, JpaTransactionManager transactionManager) {
+        return new StepBuilder("coopTxnImportStep", jobRepository)
+                .<TransactionData,Transaction> chunk(100)
+                .transactionManager(transactionManager)
+                .reader(coopTransactionParser.coopTxnReader())
+                .processor(coopTransactionParser.coopTxnProcessor())
+                .writer(coopTransactionParser.coopTxnWriter())
                 .build();
     }
 
