@@ -23,6 +23,7 @@ Place exported statements in `statements/` using the exact filenames below:
 | Revolut | `revolut-txns.csv` |
 | Tesco | `tesco-txns.csv` |
 | TSB | `tsb-txns.csv` |
+| Zopa Biscuit | `zopa-biscuit-txns.csv` |
 Missing statement files are allowed and skipped. Use the export format already accepted by the corresponding parser; do not rename columns or remove headers unless you update the parser. First Direct has a parser in the source tree, but it is not currently included in the startup job chain.
 ## Requirements
 - JDK 26
