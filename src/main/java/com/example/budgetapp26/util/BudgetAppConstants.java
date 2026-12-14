@@ -18,6 +18,7 @@ public class BudgetAppConstants {
     public static final String REVOLUT_STATEMENT_FILE_NAME = "revolut-txns.csv";
     public static final String CAHOOT_STATEMENT_FILE_NAME = "cahoot-txns.txt";
     public static final String COOP_STATEMENT_FILE_NAME = "coop-txns.csv";
+    public static final String ZOPA_BISCUIT_STATEMENT_FILE_NAME = "zopa-biscuit-txns.csv";
 
     public static final String ALL_TRANSACTIONS_REPORT_NAME = "all-transactions.csv";
 

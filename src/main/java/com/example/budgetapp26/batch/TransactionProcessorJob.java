@@ -7,6 +7,7 @@ import com.example.budgetapp26.batch.coop.CoopTransactionParser;
 import com.example.budgetapp26.batch.hsbc.HsbcTransactionParser;
 import com.example.budgetapp26.batch.revolut.RevolutTransactionParser;
 import com.example.budgetapp26.batch.tsb.TsbTransactionParser;
+import com.example.budgetapp26.batch.zopabiscuit.ZopaBiscuitTransactionParser;
 import com.example.budgetapp26.datasource.DataSourceConfiguration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -79,6 +80,9 @@ public class TransactionProcessorJob {
     private CoopTransactionParser coopTransactionParser;
 
     @Autowired
+    private ZopaBiscuitTransactionParser zopaBiscuitTransactionParser;
+
+    @Autowired
     private TransactionEntityToCsvPrinter txnEntityToCsvPrinter;
 
     @Autowired
@@ -101,6 +105,7 @@ public class TransactionProcessorJob {
                             @Qualifier("revolutTxnImportStep") Step revolutTxnImportStep,
                             @Qualifier("cahootTxnImportStep") Step cahootTxnImportStep,
                             @Qualifier("coopTxnImportStep") Step coopTransactionParser,
+                            @Qualifier("zopaBiscuitTxnImportStep") Step zopaBiscuitTransactionParser,
                             @Qualifier("printTxnsStep") Step printTxnsStep,
                             @Qualifier("createIncomeExpensesChart") Step createIncomeExpensesChart,
                             @Qualifier("createExpensesPieChart") Step createExpensesPieChart) {
@@ -118,6 +123,7 @@ public class TransactionProcessorJob {
                 .next(revolutTxnImportStep)
                 .next(cahootTxnImportStep)
                 .next(coopTransactionParser)
+                .next(zopaBiscuitTransactionParser)
                 .next(printTxnsStep)
                 .next(createIncomeExpensesChart)
                 .next(createExpensesPieChart)
@@ -254,6 +260,17 @@ public class TransactionProcessorJob {
                 .reader(coopTransactionParser.coopTxnReader())
                 .processor(coopTransactionParser.coopTxnProcessor())
                 .writer(coopTransactionParser.coopTxnWriter())
+                .build();
+    }
+
+    @Bean
+    public Step zopaBiscuitTxnImportStep(JobRepository jobRepository, JpaTransactionManager transactionManager) {
+        return new StepBuilder("zopaBiscuitTxnImportStep", jobRepository)
+                .<TransactionData,Transaction> chunk(100)
+                .transactionManager(transactionManager)
+                .reader(zopaBiscuitTransactionParser.zopaBiscuitTxnReader())
+                .processor(zopaBiscuitTransactionParser.zopaBiscuitTxnProcessor())
+                .writer(zopaBiscuitTransactionParser.zopaBiscuitTxnWriter())
                 .build();
     }
 
